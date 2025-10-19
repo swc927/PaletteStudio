@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Palette Studio by SWC</title>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+  <div id="app">
+    <header class="shell">
+      <h1>Palette Studio by SWC</h1>
+      <p class="tagline">Plan colour like a pro. Test accessibility. Export clean code. Visualise a mock site before you commit.</p>
+    </header>
+
+    <section class="shell controls">
+      <div class="control-group">
+        <label for="baseColor">Base colour</label>
+        <input type="color" id="baseColor" value="#6a5cf7"/>
+      </div>
+
+      <div class="control-group">
+        <label for="harmony">Harmony</label>
+        <select id="harmony">
+          <option value="analogous">Analogous</option>
+          <option value="complementary">Complementary</option>
+          <option value="triadic">Triadic</option>
+          <option value="tetradic">Tetradic</option>
+          <option value="monochrome">Monochrome</option>
+          <option value="planned">Planned smart set</option>
+        </select>
+      </div>
+
+      <div class="control-group small">
+        <label for="count">Count</label>
+        <input type="number" id="count" value="5" min="3" max="8"/>
+      </div>
+
+      <div class="control-group">
+        <label for="imageInput">Extract from image</label>
+        <input type="file" id="imageInput" accept="image/*"/>
+      </div>
+
+      <div class="buttons">
+        <button id="btnGenerate">Generate</button>
+        <button id="btnSuggest">Suggest perfect set</button>
+        <button id="btnRandom">Random planned</button>
+        <button id="btnReset">Reset</button>
+      </div>
+    </section>
+
+    <section class="shell palette-section">
+      <h2>Your palette</h2>
+      <div id="swatches" class="swatches"></div>
+      <div class="palette-actions">
+        <button id="btnCopy">Copy codes</button>
+        <button id="btnDownloadCSS">Download CSS</button>
+        <button id="btnDownloadJSON">Download JSON</button>
+        <button id="btnDownloadPNG">Download PNG preview</button>
+      </div>
+    </section>
+
+    <section class="shell contrast-section">
+      <h2>Contrast and accessibility</h2>
+      <div class="contrast-grid">
+        <div class="contrast-controls">
+          <div class="control-group">
+            <label for="fg">Text colour</label>
+            <input type="color" id="fg" value="#ffffff"/>
+          </div>
+          <div class="control-group">
+            <label for="bg">Background colour</label>
+            <input type="color" id="bg" value="#1b1530"/>
+          </div>
+          <div class="control-group">
+            <label>WCAG ratio</label>
+            <div id="ratio" class="ratio">‑</div>
+          </div>
+          <div class="control-group">
+            <label>AA large</label>
+            <div id="aaLarge" class="badge">‑</div>
+          </div>
+          <div class="control-group">
+            <label>AA</label>
+            <div id="aa" class="badge">‑</div>
+          </div>
+          <div class="control-group">
+            <label>AAA</label>
+            <div id="aaa" class="badge">‑</div>
+          </div>
+        </div>
+        <div class="contrast-preview" id="contrastPreview">
+          <h3>Live text preview</h3>
+          <p>Designers love colours that work hard. This preview shows paragraph text and a button using your picks.</p>
+          <button class="demo-btn">Primary action</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="shell mock-section">
+      <h2>Website preview</h2>
+      <div class="mock">
+        <div class="mock-hero">
+          <h3>Brand headline</h3>
+          <p>Make something beautiful and accessible. Your palette drives the entire theme below.</p>
+          <button class="demo-btn">Call to action</button>
+        </div>
+        <div class="mock-grid">
+          <div class="mock-card">
+            <h4>Card title</h4>
+            <p>Readable card with proper contrast.</p>
+            <button class="mini">Learn more</button>
+          </div>
+          <div class="mock-card">
+            <h4>Card title</h4>
+            <p>Try different harmonies and see changes.</p>
+            <button class="mini">Learn more</button>
+          </div>
+          <div class="mock-card">
+            <h4>Card title</h4>
+            <p>Export CSS variables and ship.</p>
+            <button class="mini">Learn more</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="shell foot">
+      <p>Built for designers. No fluff. Copy codes. Test contrast. Export and go.</p>
+    </footer>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
