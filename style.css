@@ -64,3 +64,12 @@ button:active{transform:translateY(0) scale(.98)}
   .palette-section .swatches{grid-template-columns:repeat(3,1fr)}
   .contrast-grid{grid-template-columns:1fr}
 }
+
+@media(max-width:720px){
+  .control-group,
+  .control-group.small,
+  .buttons{
+    grid-column:1 / -1;
+    min-width:0;
+  }
+}
