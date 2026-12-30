@@ -64,3 +64,15 @@ button:active{transform:translateY(0) scale(.98)}
   .palette-section .swatches{grid-template-columns:repeat(3,1fr)}
   .contrast-grid{grid-template-columns:1fr}
 }
+
+@media screen and (max-width: 760px) {
+  .controls, .mock-grid, .contrast-grid { grid-template-columns: minmax(0, 1fr); }
+  .topbar, .actions, .buttons, .row, .hero, .hero_actions, .stage-controls, .prompt-actions, .pillset { flex-wrap: wrap; }
+  .panel, .stage, .card, .controls, .field, .hero_actions, .stage-wrap, .slide-body, input, select, textarea, button {
+    min-width: 0;
+    max-width: 100%;
+    box-sizing: border-box;
+  }
+  button { white-space: normal; overflow-wrap: anywhere; }
+  .controls > * { grid-column: 1 !important; min-width: 0; } .palette-section .swatches { grid-template-columns: repeat(2, minmax(0,1fr)); }
+}

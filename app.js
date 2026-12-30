@@ -405,3 +405,14 @@ function cssColorToRgb(s){
 // initial render
 renderPalette();
 updateContrastPreview();
+
+// Swap contrast colours
+;(() => {
+  const field = id => document.getElementById(id);
+  const control = field('toolExtra');
+  control.addEventListener('click', () => {
+    const fg = field('fg'), bg = field('bg');
+    [fg.value, bg.value] = [bg.value, fg.value];
+    fg.dispatchEvent(new Event('input', {bubbles: true}));
+  });
+})();
